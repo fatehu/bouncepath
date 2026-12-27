@@ -1,0 +1,5 @@
+import {
+  "fatehu/bouncepath" @bp,
+}
+
+pkgtype(kind: "foreign_library")
