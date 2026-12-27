@@ -1,0 +1,39 @@
+// Generated file, DON'T EDIT IT
+package "fatehu/bouncepath"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn disc(Double, Double, Double) -> Disc
+
+pub fn heading(Double) -> Vec
+
+pub fn vec(Double, Double) -> Vec
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Disc {
+  center : Vec
+  radius : Double
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Vec {
+  x : Double
+  y : Double
+}
+pub fn Vec::along(Self, Self, Double) -> Self
+pub fn Vec::distance(Self, Self) -> Double
+pub fn Vec::dot(Self, Self) -> Double
+pub fn Vec::minus(Self, Self) -> Self
+pub fn Vec::reflect(Self, Self) -> Self?
+pub fn Vec::unit(Self) -> Self?
+
+// Type aliases
+
+// Traits
