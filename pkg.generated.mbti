@@ -20,6 +20,8 @@ pub fn vec(Double, Double) -> Vec
 pub suberror ShotError {
   Outside
   NoDirection
+  BadBudget
+  BadLimit
   Stalled
 }
 
@@ -48,10 +50,26 @@ pub(all) struct Disc {
   radius : Double
 }
 
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct Leg {
+  start : Vec
+  end : Vec
+  direction : Vec
+  offset : Double
+  length : Double
+  surface : Surface?
+}
+
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) enum Rails {
   Ring(Double)
   Rect(Double, Double)
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) enum Stop {
+  Spent
+  BounceLimit
 }
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
@@ -73,6 +91,15 @@ pub struct Table {
 }
 pub fn Table::can_start(Self, Vec) -> Bool
 pub fn Table::first_contact(Self, Vec, Vec) -> Contact raise ShotError
+pub fn Table::trace(Self, Vec, Vec, distance~ : Double, bounce_cost? : Double, max_bounces? : Int32) -> Trace raise ShotError
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct Trace {
+  legs : ReadOnlyArray[Leg]
+  length : Double
+  stop : Stop
+}
+pub fn Trace::at(Self, Double) -> Vec?
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Vec {

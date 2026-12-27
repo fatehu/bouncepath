@@ -25,6 +25,8 @@ pub struct Contact {
 pub suberror ShotError {
   Outside
   NoDirection
+  BadBudget
+  BadLimit
   Stalled
 }
 
