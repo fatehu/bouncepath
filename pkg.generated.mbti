@@ -28,6 +28,15 @@ pub suberror ShotError {
 }
 
 #derive(Eq, @debug.Debug)
+pub suberror SurveyError {
+  BadResolution
+  BadPhase
+  TooManyTargets
+  Incomplete(Int32)
+  InvalidLaunch(ShotError)
+}
+
+#derive(Eq, @debug.Debug)
 pub suberror TableError {
   BadRails
   BadRadius
@@ -113,6 +122,15 @@ pub(all) enum Surface {
   Bumper(Int32)
 }
 
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct Survey {
+  phase : Double
+  targets : Int32
+  masks : ReadOnlyArray[Int32]
+}
+pub fn Survey::angle(Self, Int32) -> Double?
+pub fn Survey::windows(Self) -> Array[Window]
+
 #derive(@debug.Debug)
 pub struct Table {
   rails : Rails
@@ -124,6 +142,7 @@ pub struct Table {
 pub fn Table::can_start(Self, Vec) -> Bool
 pub fn Table::fire(Self, Launch, Double) -> Shot raise ShotError
 pub fn Table::first_contact(Self, Vec, Vec) -> Contact raise ShotError
+pub fn Table::survey(Self, Launch, bins~ : Int32, phase? : Double) -> Survey raise SurveyError
 pub fn Table::trace(Self, Vec, Vec, distance~ : Double, bounce_cost? : Double, max_bounces? : Int32) -> Trace raise ShotError
 
 #derive(Eq, @debug.Debug, @json.ToJson)
@@ -147,6 +166,14 @@ pub fn Vec::dot(Self, Self) -> Double
 pub fn Vec::minus(Self, Self) -> Self
 pub fn Vec::reflect(Self, Self) -> Self?
 pub fn Vec::unit(Self) -> Self?
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct Window {
+  first_bin : Int32
+  bins : Int32
+  middle_bin : Int32
+  angle : Double
+}
 
 // Type aliases
 
