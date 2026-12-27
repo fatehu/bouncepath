@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bouncepath · 反弹轨迹实验台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+  <rect width="36" height="36" rx="10" fill="#aff56c"/>
+  <path d="M8 25L14 9L23 25L28 12" stroke="#101716" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="14" cy="9" r="3.5" fill="#101716"/><circle cx="23" cy="25" r="3.5" fill="#101716"/></svg>Bouncepath</div>
+  <div class="tag"><i></i> MoonBit <span>·</span> 本地计算</div>
+</header>
+<main>
+  <div class="heading"><h1>反弹轨迹实验台</h1>
+    <nav aria-label="场景预设">
+      <button data-case="0">圆形球台</button><button data-case="1">矩形多球</button><button data-case="2">镜像发射</button>
+    </nav>
+  </div>
+  <div class="studio">
+    <section class="plot card">
+      <div class="nav"><span><b>01</b> 路径预览</span><span class="sub" id="hits"></span></div>
+      <canvas id="table" width="900" height="670" aria-label="场景和实际命中轨迹，用下方角度滑块也可调整方向"></canvas>
+      <div class="legend"><span><i></i> 已命中</span><span><i></i> 未命中</span><span><i></i> 障碍</span><span class="sub">在球台上拖动瞄准</span></div>
+    </section>
+    <aside>
+      <section class="card controls">
+        <div class="nav"><span><b>02</b> 发射控制</span><button id="reset" class="bare">恢复推荐角度</button></div>
+        <div class="slider-title"><label for="angle">发射角度</label><output for="angle" id="degrees"></output></div>
+        <input id="angle" type="range" min="0" max="359.99" step=".01" value="241">
+        <div class="marks"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div>
+        <div class="row"><button class="primary" id="play">▶　回放这一杆</button><button id="json">导出报告</button></div>
+        <div id="details" class="sub"></div>
+      </section>
+      <section class="card results">
+        <div class="nav"><span><b>03</b> 全角度搜索</span><span id="bins" class="sub"></span></div>
+        <div class="stats"><div><strong id="min"></strong>最少杆数</div><div><strong id="win"></strong>一杆角度区间</div></div>
+        <div id="aims"></div>
+        <div id="counts"></div>
+      </section>
+    </aside>
+  </div>
+  <div role="alert" id="error" hidden></div>
+  <details class="card">
+    <summary>编辑场景 JSON</summary>
+    <p>坐标原点位于球台中心，正方向向右、向下。角度按顺时针计，JSON 使用弧度。调整后重新求解，成功时才会替换当前场景。</p>
+    <textarea id="source" spellcheck="false" aria-label="场景 JSON"></textarea>
+    <div class="row"><button id="apply" class="primary">计算新场景</button><button id="discard">撤销编辑</button></div>
+  </details>
+  <footer>每杆从相同起点发射。最少杆数只针对采样角度成立，未采到的方向仍可能有解。</footer>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

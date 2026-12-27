@@ -41,5 +41,7 @@ jobs:
           moon build --target js --release
           node tools/replay.mjs
           node tools/check-cli.mjs
+          node --check demo/app.mjs
+          node tools/build-demo.mjs
       - name: Validate the distribution
         run: moon package --list
