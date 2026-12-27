@@ -1,0 +1,6 @@
+import {
+  "fatehu/bouncepath",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")

@@ -9,9 +9,13 @@ import {
 // Values
 pub fn disc(Double, Double, Double) -> Disc
 
+pub fn example() -> Level
+
 pub fn heading(Double) -> Vec
 
 pub fn launch(Vec, distance~ : Double, bounce_cost? : Double, max_bounces? : Int32, mirror? : Bool) -> Launch
+
+pub fn parse_level(StringView) -> Level raise
 
 pub fn table(Rails, radius? : Double, bumpers? : ArrayView[Disc], targets? : ArrayView[Disc]) -> Table raise TableError
 
@@ -102,9 +106,33 @@ pub struct Leg {
 }
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Level {
+  rails : Rails
+  radius : Double
+  bumpers : Array[Disc]
+  targets : Array[Disc]
+  launch : Launch
+  bins : Int32
+  phase : Double
+}
+pub fn Level::analyze(Self) -> Report raise
+pub fn Level::build(Self) -> Table raise TableError
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) enum Rails {
   Ring(Double)
   Rect(Double, Double)
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct Report {
+  bins : Int32
+  phase : Double
+  counts : ReadOnlyArray[Int32]
+  missing : ReadOnlyArray[Int32]
+  windows : ReadOnlyArray[Window]
+  plan : ReadOnlyArray[Aim]?
+  replays : ReadOnlyArray[Shot]
 }
 
 #derive(Eq, @debug.Debug, @json.ToJson)
