@@ -11,6 +11,8 @@ pub fn disc(Double, Double, Double) -> Disc
 
 pub fn heading(Double) -> Vec
 
+pub fn launch(Vec, distance~ : Double, bounce_cost? : Double, max_bounces? : Int32, mirror? : Bool) -> Launch
+
 pub fn table(Rails, radius? : Double, bumpers? : ArrayView[Disc], targets? : ArrayView[Disc]) -> Table raise TableError
 
 pub fn vec(Double, Double) -> Vec
@@ -51,11 +53,26 @@ pub(all) struct Disc {
 }
 
 #derive(Eq, @debug.Debug, @json.ToJson)
+pub struct Entry {
+  ray : Int32
+  hit : Hit
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub struct Hit {
   target : Int32
   leg : Int32
   distance : Double
   point : Vec
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Launch {
+  origin : Vec
+  distance : Double
+  bounce_cost : Double
+  max_bounces : Int32
+  mirror : Bool
 }
 
 #derive(Eq, @debug.Debug, @json.ToJson)
@@ -72,6 +89,13 @@ pub struct Leg {
 pub(all) enum Rails {
   Ring(Double)
   Rect(Double, Double)
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct Shot {
+  paths : ReadOnlyArray[Trace]
+  entries : ReadOnlyArray[Entry]
+  complete : Bool
 }
 
 #derive(Eq, @debug.Debug, @json.ToJson)
@@ -98,6 +122,7 @@ pub struct Table {
   // private fields
 }
 pub fn Table::can_start(Self, Vec) -> Bool
+pub fn Table::fire(Self, Launch, Double) -> Shot raise ShotError
 pub fn Table::first_contact(Self, Vec, Vec) -> Contact raise ShotError
 pub fn Table::trace(Self, Vec, Vec, distance~ : Double, bounce_cost? : Double, max_bounces? : Int32) -> Trace raise ShotError
 
