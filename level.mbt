@@ -28,7 +28,12 @@ pub struct Report {
 ///|
 /// Parse one scene. Duplicate JSON keys are errors, including nested ones.
 pub fn parse_level(text : StringView) -> Level raise {
-  @json.from_json(@json.parse(text, reject_duplicate_keys=true))
+  let raw = @json.parse(text, reject_duplicate_keys=true)
+  let parsed : Level = @json.from_json(raw)
+  guard ToJson::to_json(parsed) == raw else {
+    fail("unexpected Level field or encoding")
+  }
+  parsed
 }
 
 ///|
