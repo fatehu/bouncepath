@@ -17,6 +17,13 @@ pub fn vec(Double, Double) -> Vec
 
 // Errors
 #derive(Eq, @debug.Debug)
+pub suberror ShotError {
+  Outside
+  NoDirection
+  Stalled
+}
+
+#derive(Eq, @debug.Debug)
 pub suberror TableError {
   BadRails
   BadRadius
@@ -27,6 +34,14 @@ pub suberror TableError {
 }
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct Contact {
+  surface : Surface
+  point : Vec
+  distance : Double
+  outgoing : Vec
+}
+
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Disc {
   center : Vec
@@ -39,6 +54,15 @@ pub(all) enum Rails {
   Rect(Double, Double)
 }
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum Surface {
+  Rim
+  Vertical
+  Horizontal
+  Corner
+  Bumper(Int32)
+}
+
 #derive(@debug.Debug)
 pub struct Table {
   rails : Rails
@@ -48,6 +72,7 @@ pub struct Table {
   // private fields
 }
 pub fn Table::can_start(Self, Vec) -> Bool
+pub fn Table::first_contact(Self, Vec, Vec) -> Contact raise ShotError
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Vec {
