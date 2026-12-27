@@ -11,9 +11,20 @@ pub fn disc(Double, Double, Double) -> Disc
 
 pub fn heading(Double) -> Vec
 
+pub fn table(Rails, radius? : Double, bumpers? : ArrayView[Disc], targets? : ArrayView[Disc]) -> Table raise TableError
+
 pub fn vec(Double, Double) -> Vec
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub suberror TableError {
+  BadRails
+  BadRadius
+  BadBumper(Int32)
+  BumperAtWall(Int32)
+  BlockedGap(Int32, Int32)
+  BadTarget(Int32)
+}
 
 // Types and methods
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
@@ -21,6 +32,22 @@ pub(all) struct Disc {
   center : Vec
   radius : Double
 }
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum Rails {
+  Ring(Double)
+  Rect(Double, Double)
+}
+
+#derive(@debug.Debug)
+pub struct Table {
+  rails : Rails
+  radius : Double
+  bumpers : ReadOnlyArray[Disc]
+  targets : ReadOnlyArray[Disc]
+  // private fields
+}
+pub fn Table::can_start(Self, Vec) -> Bool
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Vec {
