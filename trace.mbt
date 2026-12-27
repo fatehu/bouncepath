@@ -23,6 +23,7 @@ pub struct Leg {
 #derive(Debug, Eq, ToJson)
 pub struct Trace {
   legs : ReadOnlyArray[Leg]
+  hits : ReadOnlyArray[Hit]
   length : Double
   stop : Stop
 }
@@ -87,7 +88,12 @@ pub fn Table::trace(
     p = hit.point
     v = hit.outgoing
   }
-  { legs: ReadOnlyArray::from_array(legs), length: offset, stop: reason, }
+  {
+    legs: ReadOnlyArray::from_array(legs),
+    hits: self.collect_hits(legs),
+    length: offset,
+    stop: reason,
+  }
 }
 
 ///|
